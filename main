@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Gizli İçerik 😈</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    margin-top: 100px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    margin: 15px;
+    cursor: pointer;
+    border-radius: 12px;
+    border: none;
+}
+
+#flash {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: white;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#bigText {
+    position: fixed;
+    top: 40%;
+    width: 100%;
+    font-size: 60px;
+    font-weight: bold;
+    color: red;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<h1>Nudeyi görmek istiyor musunuz? 😏</h1>
+
+<button onclick="yesClick()">Evet</button>
+<button onclick="noClick()">Hayır</button>
+
+<div id="flash"></div>
+<div id="bigText">YAKALANDIN 😂</div>
+
+<script>
+function yesClick() {
+    let flash = document.getElementById("flash");
+    let text = document.getElementById("bigText");
+
+    let i = 0;
+    let interval = setInterval(() => {
+        flash.style.opacity = (i % 2 === 0) ? "1" : "0";
+        i++;
+        if (i > 6) {
+            clearInterval(interval);
+            flash.style.opacity = "0";
+            text.style.display = "block";
+        }
+    }, 100);
+
+    let audio = new Audio("https://www.soundjay.com/explosion/explosion-01.mp3");
+    audio.play();
+}
+
+function noClick() {
+    alert("Aferin sana 😎");
+}
+</script>
+
+</body>
+</html>
